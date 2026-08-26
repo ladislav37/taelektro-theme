@@ -4,6 +4,7 @@
 /README.md      export-ignore
 /.gitignore     export-ignore
 /.gitattributes export-ignore
+/.github/       export-ignore
 
 # Keep line endings sane across Windows and the Linux host.
 * text=auto eol=lf

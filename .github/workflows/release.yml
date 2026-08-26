@@ -1,0 +1,108 @@
+name: Release
+
+# Releasing is a version bump: edit `Version:` in style.css, commit, push.
+# This workflow does the rest — builds the zip, cuts the tag and release, and
+# publishes update.json, which is the file the live site actually polls.
+#
+# It runs on Linux, which also removes the Windows packaging hazard for good:
+# PowerShell's Compress-Archive writes backslash entry names that break the
+# theme install on a Linux host. `git archive` here cannot do that.
+
+on:
+  push:
+    branches: [main]
+    paths: ['style.css']        # only a header change can start a release
+  workflow_dispatch:            # ...or run it by hand
+
+permissions:
+  contents: write               # create tags, releases, and push update.json
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # build.sh uses git archive; tags needed below
+
+      - name: Read the theme version
+        id: theme
+        run: |
+          version="$(grep -m1 '^Version:' style.css | sed 's/^Version:[[:space:]]*//' | tr -d '\r')"
+          if [ -z "$version" ]; then
+            echo "::error::no Version header in style.css"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Theme version: $version"
+
+      - name: Skip if this version is already released
+        id: check
+        run: |
+          if git rev-parse "v${{ steps.theme.outputs.version }}" >/dev/null 2>&1; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::v${{ steps.theme.outputs.version }} already exists — nothing to do"
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the release archive
+        if: steps.check.outputs.already == 'false'
+        run: bash build.sh
+
+      - name: Check the archive is shaped the way WordPress needs
+        if: steps.check.outputs.already == 'false'
+        run: |
+          # WordPress replaces a theme only when the archive's root folder
+          # matches the installed directory name. Assert it rather than trust it.
+          unzip -l dist/taelektro.zip | grep -q ' taelektro/style.css$' \
+            || { echo "::error::taelektro/style.css missing from the archive root"; exit 1; }
+          if unzip -l dist/taelektro.zip | grep -q '\\'; then
+            echo "::error::archive contains backslash separators"; exit 1
+          fi
+          unzip -l dist/taelektro.zip | tail -1
+
+      - name: Create the tag and release
+        if: steps.check.outputs.already == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.theme.outputs.version }}
+        run: |
+          # The release must exist before update.json advertises it, or a site
+          # could poll the manifest and download a 404.
+          gh release create "v$VERSION" dist/taelektro.zip \
+            --title "v$VERSION" \
+            --target "$GITHUB_SHA" \
+            --generate-notes
+
+      - name: Publish update.json
+        if: steps.check.outputs.already == 'false'
+        run: |
+          cp dist/update.json update.json
+          if git diff --quiet -- update.json; then
+            echo "update.json unchanged"; exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          git commit -m "Publish update manifest for ${{ steps.theme.outputs.version }}"
+          git push
+          # This push touches update.json, not style.css, so the paths filter
+          # keeps it from starting another run — and the tag check would stop
+          # one anyway.
+
+      - name: Summary
+        if: steps.check.outputs.already == 'false'
+        run: |
+          {
+            echo "### Released v${{ steps.theme.outputs.version }}"
+            echo
+            echo "Sites will be offered the update within 12 hours, or immediately after:"
+            echo '```'
+            echo 'wp site transient delete update_themes'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

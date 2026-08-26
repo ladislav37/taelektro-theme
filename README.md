@@ -76,16 +76,21 @@ Updates reach the site through the `Update URI` header in `style.css` and
 WordPress's `update_themes_{hostname}` filter (core 6.1+), answered by
 `inc/updater.php`. No plugin is involved.
 
+Releasing is a version bump — GitHub Actions does the rest:
+
 ```bash
-# 1. bump the version
-#    style.css -> Version: 1.0.1
+# edit style.css -> Version: 1.0.1
+git commit -am "release 1.0.1" && git push
+```
 
-# 2. build
+The [Release workflow](.github/workflows/release.yml) builds the archive, cuts
+the tag and release, and publishes `update.json`. It skips silently if a tag for
+that version already exists, so re-running is harmless.
+
+To build locally without releasing:
+
+```bash
 bash build.sh          # writes dist/taelektro.zip and dist/update.json
-
-# 3. publish
-gh release create v1.0.1 dist/taelektro.zip --title v1.0.1
-cp dist/update.json update.json && git add update.json && git commit -m "release 1.0.1" && git push
 ```
 
 `update.json` in the default branch is what the site reads, so a release is only
