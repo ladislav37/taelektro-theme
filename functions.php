@@ -17,6 +17,9 @@ require_once __DIR__ . '/inc/updater.php';
 // Speaker-model fields, editable from the post sidebar.
 require_once __DIR__ . '/inc/model-meta.php';
 
+// Make the theme's dynamic blocks known to the editor, not just to PHP.
+require_once __DIR__ . '/inc/editor-blocks.php';
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
