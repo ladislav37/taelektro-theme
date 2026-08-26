@@ -1,0 +1,29 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ta-sheet","layout":{"type":"default"}} -->
+<main class="wp-block-group ta-sheet">
+	<!-- wp:query-title {"type":"archive","className":"ta-archive-title"} /-->
+	<!-- wp:term-description /-->
+	<!-- wp:taelektro/shelves /-->
+
+	<!-- wp:query {"queryId":2,"query":{"perPage":24,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template -->
+			<!-- wp:post-featured-image {"isLink":true,"width":"100%","sizeSlug":"medium_large"} /-->
+			<!-- wp:taelektro/tilemeta /-->
+			<!-- wp:post-title {"level":2,"isLink":true} /-->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<!-- wp:query-pagination-previous {"label":"Novšie"} /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next {"label":"Staršie"} /-->
+		<!-- /wp:query-pagination -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph --><p>Nič sa nenašlo.</p><!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

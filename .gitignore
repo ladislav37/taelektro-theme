@@ -1,0 +1,15 @@
+# build output — regenerate with `bash build.sh`
+dist/
+
+# the release zip must never be committed; it is a release asset
+taelektro.zip
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/

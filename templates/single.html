@@ -1,0 +1,32 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+	<!-- wp:group {"className":"ta-article__head","layout":{"type":"default"}} -->
+	<div class="wp-block-group ta-article__head">
+		<!-- wp:post-title {"level":1} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"ta-article__body","layout":{"type":"default"}} -->
+	<div class="wp-block-group ta-article__body">
+		<!-- wp:taelektro/rail /-->
+		<!-- wp:post-content /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"ta-article__foot","layout":{"type":"default"}} -->
+	<div class="wp-block-group ta-article__foot">
+		<!-- wp:post-terms {"term":"post_tag","prefix":"Značky: "} /-->
+		<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+		<div class="wp-block-group">
+			<!-- wp:post-navigation-link {"type":"previous","label":"Predchádzajúci článok","showTitle":true,"arrow":"arrow"} /-->
+			<!-- wp:post-navigation-link {"label":"Ďalší článok","showTitle":true,"arrow":"arrow"} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

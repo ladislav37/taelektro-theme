@@ -1,0 +1,1039 @@
+/* ---------------------------------------------------------------------------
+   TA Elektro - instrument-panel theme
+   Dark enamel masthead, brass wordmark, grey-ivory faceplate reading surface.
+   The one structural device is the engraved measurement scale (.ta-scale):
+   it appears under the masthead and above the footer, nowhere else.
+--------------------------------------------------------------------------- */
+
+:root {
+  --ta-panel:     #14150F;
+  --ta-panel-2:   #1F2118;
+  --ta-brass:     #AC8E00;
+  --ta-brass-lit: #E3BE3A;
+  --ta-paper:     #EDECE6;
+  --ta-faceplate: #E4E2DA;
+  --ta-ink:       #1A1C17;
+  --ta-graphite:  #5F6259;
+  --ta-brass-ink: #756000;  /* brass dark enough for small text on paper (5.2:1) */
+  --ta-hairline:  color-mix(in srgb, var(--ta-ink) 14%, transparent);
+  --ta-mono:      "IBM Plex Mono", ui-monospace, monospace;
+  --ta-display:   Fraunces, Georgia, serif;
+}
+
+/* --- the signature: an engraved meter scale ------------------------------ */
+.ta-scale {
+  height: 15px;
+  color: var(--ta-brass);
+  background-repeat: repeat-x;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 45px);
+  background-size: 100% 7px, 100% 14px;
+  background-position: left bottom, left bottom;
+  /* Dimmer than before on purpose: the unlit marks are the backdrop the
+     travelling pulse has to stand out against. */
+  opacity: .34;
+}
+
+/* --- masthead ------------------------------------------------------------ */
+.ta-masthead { background: var(--ta-panel); color: var(--ta-paper); }
+.ta-masthead a { color: inherit; }
+.ta-masthead__bar {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.75rem 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+}
+.ta-masthead__h1 { margin: 0; font-size: inherit; line-height: 0; }
+.ta-logo {
+  display: block;
+  color: var(--ta-brass);
+  width: clamp(190px, 26vw, 300px);
+  transition: color .18s ease;
+}
+.ta-logo svg { display: block; width: 100%; height: auto; }
+.ta-masthead a:hover .ta-logo,
+.ta-masthead a:focus-visible .ta-logo { color: var(--ta-brass-lit); }
+
+.ta-nav {
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 1.6rem;
+  padding-bottom: .35rem;
+}
+.ta-nav a { text-decoration: none; color: color-mix(in srgb, var(--ta-paper) 72%, transparent); }
+.ta-nav a:hover, .ta-nav a:focus-visible { color: var(--ta-brass-lit); }
+
+/* --- standfirst ---------------------------------------------------------- */
+.ta-standfirst {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 1.1rem 1.75rem 0;
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+}
+
+/* --- contact sheet ------------------------------------------------------- */
+.ta-sheet { max-width: 78rem; margin-inline: auto; padding: 2rem 1.75rem 4rem; }
+.ta-sheet .wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 2.25rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ta-sheet .wp-block-post { margin: 0; }
+.ta-sheet .wp-block-post-featured-image { margin: 0 0 .6rem; }
+.ta-sheet .wp-block-post-featured-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--ta-faceplate);
+  border: 1px solid var(--ta-hairline);
+  transition: filter .18s ease, border-color .18s ease;
+}
+.ta-sheet .wp-block-post:hover .wp-block-post-featured-image img {
+  filter: saturate(1.06) contrast(1.03);
+  border-color: var(--ta-brass);
+}
+.ta-sheet .wp-block-post-title {
+  font-family: var(--ta-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.22;
+  margin: 0;
+  text-wrap: balance;
+}
+.ta-sheet .wp-block-post-title a { text-decoration: none; }
+.ta-sheet .wp-block-post-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* tile markings: date on the left, photograph count on the right */
+.ta-tilemeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0 0 .3rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--ta-hairline);
+  font-family: var(--ta-mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  color: var(--ta-graphite);
+}
+.ta-tilemeta__count { color: var(--ta-brass-ink); white-space: nowrap; }
+
+/* An article with no photographs is not a broken tile, it is a written one,
+   so it gets the enamel plate instead of a picture. */
+.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) {
+  background: var(--ta-panel);
+  padding: 1.1rem 1.15rem 1.35rem;
+}
+.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) .wp-block-post-title a {
+  color: var(--ta-paper);
+}
+.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) .ta-tilemeta {
+  color: color-mix(in srgb, var(--ta-paper) 55%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ta-paper) 22%, transparent);
+}
+
+/* --- article ------------------------------------------------------------- */
+.ta-article__head { max-width: 78rem; margin-inline: auto; padding: 3rem 1.75rem 0; }
+.ta-article__head .wp-block-post-title { max-width: 20ch; text-wrap: balance; margin: 0 0 .9rem; }
+.ta-meta {
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-meta a { color: inherit; }
+
+/* The article is anchored to the same left edge as the masthead wordmark rather
+   than centred, so the title, the text column and the gallery all start on one
+   line. Prose keeps a 44rem measure; galleries break out to the full width. */
+.ta-article__body {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.75rem 3rem;
+}
+.ta-article__body .wp-block-post-content > * {
+  max-width: 44rem;
+  margin-left: 0;
+  margin-right: auto;
+}
+.ta-article__body .wp-block-post-content > .wp-block-gallery,
+.ta-article__body .wp-block-post-content > .ta-models,
+.ta-article__body .wp-block-post-content > .alignwide,
+.ta-article__body .wp-block-post-content > .alignfull {
+  max-width: 100%;
+}
+
+/* Galleries carry most of these articles, so give them air. */
+.wp-block-gallery.has-nested-images { gap: 10px; }
+.wp-block-gallery.has-nested-images figure.wp-block-image img {
+  background: var(--ta-faceplate);
+  border: 1px solid var(--ta-hairline);
+}
+
+/* --- article foot -------------------------------------------------------- */
+.ta-article__foot {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 0 1.75rem 1rem;
+  font-family: var(--ta-mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+}
+.ta-article__foot .wp-block-post-terms {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ta-hairline);
+  color: var(--ta-graphite);
+}
+.ta-article__foot .wp-block-post-terms a { color: inherit; }
+.ta-article__foot .wp-block-post-terms a:hover { color: var(--ta-brass-ink); }
+.ta-article__foot .wp-block-group { padding-top: 1.25rem; gap: 2rem; align-items: flex-start; }
+.ta-article__foot .wp-block-post-navigation-link { max-width: 22rem; line-height: 1.5; }
+.ta-article__foot .wp-block-post-navigation-link a { text-decoration: none; }
+.ta-article__foot .wp-block-post-navigation-link a:hover { color: var(--ta-brass-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ta-article__foot .post-navigation-link-next { text-align: right; margin-left: auto; }
+
+/* --- footer -------------------------------------------------------------- */
+.ta-footer {
+  background: var(--ta-panel);
+  color: color-mix(in srgb, var(--ta-paper) 78%, transparent);
+  margin-top: 4rem;
+}
+.ta-footer__inner {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.75rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-family: var(--ta-mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+  line-height: 1.9;
+}
+.ta-footer a { color: inherit; }
+.ta-footer a:hover { color: var(--ta-brass-lit); }
+.ta-footer__mark { width: 190px; color: var(--ta-brass); }
+.ta-footer__mark svg { display: block; width: 100%; height: auto; }
+
+/* --- pagination ---------------------------------------------------------- */
+.wp-block-query-pagination {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ta-hairline);
+  font-family: var(--ta-mono);
+  font-size: .78rem;
+  letter-spacing: .08em;
+}
+.wp-block-query-pagination a { text-decoration: none; }
+.wp-block-query-pagination a:hover { color: var(--ta-brass-ink); }
+.wp-block-query-pagination-numbers .page-numbers.current { color: var(--ta-brass-ink); font-weight: 500; }
+
+/* --- quality floor ------------------------------------------------------- */
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--ta-brass);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+@media (max-width: 640px) {
+  .ta-article__body { padding: 1.75rem 1.15rem 2rem; }
+  .ta-article__foot { padding-inline: 1.15rem; }
+  .ta-masthead__bar { padding: 1.15rem 1.15rem 1rem; align-items: flex-start; flex-direction: column; }
+  .ta-nav { gap: 1.1rem; padding-bottom: 0; }
+  .ta-sheet { padding: 1.5rem 1.15rem 3rem; }
+  .ta-sheet .wp-block-post-template { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 1.5rem 1rem; }
+  .ta-article__head { padding: 2rem 1.15rem 0; }
+  .ta-standfirst { padding-inline: 1.15rem; }
+  .ta-footer__inner { padding: 2rem 1.15rem 2.5rem; }
+}
+
+/* --- archive / search heading -------------------------------------------- */
+.ta-archive-title {
+  font-family: var(--ta-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-sheet .wp-block-search { margin-bottom: 2rem; max-width: 28rem; }
+.ta-sheet .wp-block-search__input {
+  border: 1px solid var(--ta-hairline);
+  background: var(--ta-faceplate);
+  padding: .55rem .7rem;
+  font-family: var(--ta-mono);
+  font-size: .85rem;
+}
+.ta-sheet .wp-block-search__button {
+  background: var(--ta-panel);
+  color: var(--ta-paper);
+  border: 0;
+  padding: .55rem 1.1rem;
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ta-sheet .wp-block-search__button:hover { color: var(--ta-brass-lit); }
+
+/* --- contact plate ------------------------------------------------------- */
+/* Shop details set like the spec plate on the back of an instrument: mono
+   labels in small caps, values in the reading face, hairline rules between. */
+.ta-plate {
+  box-sizing: border-box;   /* max-width applies to the content box, so without
+                                this the padding pushes the plate wider than the
+                                columns row and the map next to it */
+  border: 1px solid var(--ta-hairline);
+  background: var(--ta-faceplate);
+  padding: 1.5rem 1.6rem;
+}
+.ta-plate + .ta-plate { margin-top: 0; }
+.ta-plate h2 {
+  font-family: var(--ta-mono);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+  margin: 0 0 .9rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-plate p { margin: 0 0 .35rem; max-width: none; }
+.ta-plate p:last-child { margin-bottom: 0; }
+.ta-plate strong { font-weight: 600; }
+
+.ta-hours { font-family: var(--ta-mono); font-size: .9rem; line-height: 2; }
+.ta-hours span { display: inline-block; min-width: 11rem; color: var(--ta-graphite); }
+.ta-hours b { font-weight: 500; }
+.ta-hours .ta-closed { color: var(--ta-graphite); }
+
+.ta-map {
+  box-sizing: border-box;
+  position: relative;
+  margin-top: 2rem;
+  border: 1px solid var(--ta-hairline);
+  aspect-ratio: 16 / 9;
+  background: var(--ta-faceplate);
+}
+.ta-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 640px) {
+  .ta-plate { padding: 1.15rem 1.15rem; }
+  .ta-hours span { min-width: 8.5rem; }
+  .ta-map { aspect-ratio: 4 / 3; }
+}
+
+/* Plates in a column pair should read as one row of equal cards. */
+.ta-contact-cols { gap: 1.5rem; }
+.ta-contact-cols .wp-block-column { display: flex; }
+.ta-contact-cols .ta-plate { flex: 1; }
+
+/* --- shelf index --------------------------------------------------------- */
+/* Product categories as a rail of panel markings. Each shelf carries its stock
+   count, because on a parts site "how much is in here" is real information. */
+.ta-shelves { margin: 0 0 2.25rem; }
+.ta-shelves ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+}
+.ta-shelf {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .38rem .7rem;
+  border: 1px solid var(--ta-hairline);
+  background: var(--ta-faceplate);
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: var(--ta-ink);
+  transition: border-color .15s ease, background .15s ease;
+}
+.ta-shelf:hover { border-color: var(--ta-brass-ink); }
+.ta-shelf__n { color: var(--ta-graphite); font-size: .68rem; }
+.ta-shelf.is-on {
+  background: var(--ta-panel);
+  border-color: var(--ta-panel);
+  color: var(--ta-paper);
+}
+.ta-shelf.is-on .ta-shelf__n { color: var(--ta-brass-lit); }
+@media (max-width: 640px) {
+  .ta-shelves { margin-bottom: 1.5rem; }
+  .ta-shelf { padding: .32rem .55rem; font-size: .68rem; }
+}
+
+/* The rail sits between the standfirst and the sheet, so it gets no bottom pad
+   of its own from .ta-sheet. */
+.ta-shelfbar { padding-top: 1.5rem; padding-bottom: 0; }
+.ta-shelfbar .ta-shelves { margin-bottom: 0; }
+
+/* --- the wordmark draws itself ------------------------------------------- */
+/* The old site had no animated logo: its header was a fixed PNG, and the motion
+   people remember was a jQuery carousel of post thumbnails below it. Now that
+   the mark is vector, it can do something the bitmap never could — trace its own
+   outline, the way the lettering was drawn in the first place.
+   pathLength="1" on the path normalises its length, so the dash values below are
+   plain 0..1 fractions and do not depend on the geometry.
+   Front page only: an entrance that replays on every article would be noise. */
+@keyframes ta-engrave {
+  0%   { stroke-dashoffset: 1; fill-opacity: 0; }
+  70%  { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+.home .ta-masthead .ta-logo svg path {
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: ta-engrave 2.1s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+/* A slow brass warm-up on the whole mark, so the colour arrives with the fill
+   rather than snapping in. */
+.home .ta-masthead .ta-logo {
+  animation: ta-warm 2.1s ease forwards;
+}
+@keyframes ta-warm {
+  0%   { color: color-mix(in srgb, var(--ta-brass) 45%, transparent); }
+  100% { color: var(--ta-brass); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .ta-masthead .ta-logo svg path {
+    animation: none;
+    stroke: none;
+    fill-opacity: 1;
+  }
+  .home .ta-masthead .ta-logo { animation: none; }
+}
+
+/* --- current running through the scale ----------------------------------- */
+/* The original header GIF (74 frames, 7.9s, looping) kept the wordmark static
+   and animated light pulsing along circuit-board traces behind it. A PCB
+   photograph would fight this theme, so the same idea is carried by the device
+   this theme already owns: a pulse of brass travels along the meter scale, as
+   though current were running through it. The highlight is masked by the tick
+   pattern itself, so the light only ever appears ON the marks. */
+.ta-scale { position: relative; overflow: hidden; }
+
+/* Layer 1 — the halo. Unmasked and blurred, so the eye catches the travelling
+   light even in peripheral vision. This is what makes the effect readable; the
+   masked ticks alone are too little lit area to notice. */
+.ta-scale::before,
+.ta-scale::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-100%);
+  animation: ta-current 7s linear infinite;
+}
+.ta-scale::before {
+  background: linear-gradient(90deg,
+    transparent 0 38%,
+    color-mix(in srgb, var(--ta-brass-lit) 55%, transparent) 50%,
+    transparent 62% 100%);
+  filter: blur(5px);
+}
+
+/* Layer 2 — the marks themselves, lit hard. Masked by the same tick pattern so
+   the light only ever lands ON the scale, with a bloom so 1px marks still read. */
+.ta-scale::after {
+  background: linear-gradient(90deg,
+    transparent 0 43%,
+    var(--ta-brass-lit) 47%,
+    #FFF3CE 50%,
+    var(--ta-brass-lit) 53%,
+    transparent 57% 100%);
+  -webkit-mask-image:
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 45px);
+  mask-image:
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 45px);
+  -webkit-mask-size: 100% 7px, 100% 14px;
+  mask-size: 100% 7px, 100% 14px;
+  -webkit-mask-position: left bottom, left bottom;
+  mask-position: left bottom, left bottom;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  filter: drop-shadow(0 0 4px var(--ta-brass-lit));
+}
+@keyframes ta-current {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta-scale::before, .ta-scale::after { animation: none; opacity: 0; }
+}
+
+/* --- long-form legal / reference text ------------------------------------ */
+/* The terms page is one long numbered list with bold clause labels. Give the
+   numbers a hanging position and the clauses room, so it reads as a document
+   rather than a wall. */
+.ta-article__body .wp-block-post-content ol,
+.ta-article__body .wp-block-post-content ul {
+  max-width: 44rem;
+  margin: 0 0 1.5rem;
+  padding-left: 2.2rem;
+}
+.ta-article__body .wp-block-post-content li { margin-bottom: 1rem; }
+.ta-article__body .wp-block-post-content li::marker {
+  color: var(--ta-brass-ink);
+  font-family: var(--ta-mono);
+  font-size: .85em;
+}
+.ta-article__body .wp-block-post-content li strong {
+  font-weight: 600;
+  /* Clause labels read as small headings, so let them sit on their own line. */
+  display: inline;
+}
+.ta-article__body .wp-block-post-content ol ol { margin-top: 1rem; }
+
+/* --- shopfront band ------------------------------------------------------ */
+/* Photographs of the actual shop, crossfading slowly, with the address on an
+   enamel plate over them. The images are decorative: everything a reader needs
+   is in the plate text, so they carry alt="" and the section carries the label. */
+.ta-shopfront {
+  position: relative;
+  isolation: isolate;
+  background: var(--ta-panel);
+  min-height: clamp(300px, 38vw, 470px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.ta-shopfront__stack { position: absolute; inset: 0; }
+.ta-shopfront__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation-name: ta-shopfade;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+/* fade in, hold, fade out, wait. Percentages assume 6 photographs at 6s each;
+   the block writes duration and delay per image so the maths stays in one place. */
+@keyframes ta-shopfade {
+  0%      { opacity: 0; }
+  4.17%   { opacity: 1; }
+  16.67%  { opacity: 1; }
+  20.83%  { opacity: 0; }
+  100%    { opacity: 0; }
+}
+
+/* Only a light vignette now. The plate below carries its own enamel background,
+   so there is no need to dim the whole photograph — the shopfront window
+   lettering is worth seeing. */
+.ta-shopfront::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,
+    color-mix(in srgb, var(--ta-panel) 55%, transparent) 0%,
+    transparent 55%);
+  z-index: 1;
+}
+
+.ta-shopfront__plate {
+  position: relative;
+  z-index: 2;
+  max-width: 78rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: 2rem 1.75rem 2.25rem;
+  color: var(--ta-paper);
+}
+.ta-shopfront__lead { margin-bottom: .7rem; }
+.ta-shopfront__label {
+  font-family: var(--ta-mono);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ta-brass-lit);
+  margin: 0 0 .55rem;
+}
+.ta-shopfront__lead {
+  font-family: var(--ta-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 3.1vw, 2.1rem);
+  line-height: 1.14;
+  max-width: 22ch;
+  margin: 0 0 .8rem;
+  text-wrap: balance;
+}
+.ta-shopfront__addr,
+.ta-shopfront__hours {
+  font-family: var(--ta-mono);
+  font-size: .78rem;
+  letter-spacing: .05em;
+  margin: 0 0 .2rem;
+  color: color-mix(in srgb, var(--ta-paper) 88%, transparent);
+}
+.ta-shopfront__link {
+  display: inline-block;
+  margin-top: .95rem;
+  padding: .42rem .9rem;
+  border: 1px solid color-mix(in srgb, var(--ta-brass-lit) 60%, transparent);
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ta-brass-lit);
+  transition: background .16s ease, color .16s ease;
+}
+.ta-shopfront__link:hover,
+.ta-shopfront__link:focus-visible {
+  background: var(--ta-brass-lit);
+  color: var(--ta-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* hold the first photograph, drop the rest */
+  .ta-shopfront__img { animation: none; opacity: 0; }
+  .ta-shopfront__img:first-child { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .ta-shopfront { min-height: 62vw; }
+  .ta-shopfront::after {
+    background: linear-gradient(0deg,
+      color-mix(in srgb, var(--ta-panel) 92%, transparent) 0%,
+      color-mix(in srgb, var(--ta-panel) 62%, transparent) 55%,
+      transparent 100%);
+  }
+  .ta-shopfront__plate { padding: 1.5rem 1.15rem 1.6rem; }
+}
+
+/* The plate itself: the same enamel card used on the Kontakt page, so the
+   homepage speaks the same language. */
+.ta-shopfront__card {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: min(30rem, 100%);
+  background: color-mix(in srgb, var(--ta-panel) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ta-brass) 42%, transparent);
+  padding: 1.25rem 1.4rem 1.4rem;
+  backdrop-filter: blur(2px);
+}
+
+/* --- what we sell, in three lines ---------------------------------------- */
+.ta-lines {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 2.75rem 1.75rem 0;
+}
+.ta-lines__head {
+  font-family: var(--ta-mono);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+  margin: 0 0 1.25rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-lines__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+.ta-line { margin: 0; }
+.ta-line__hit { display: block; text-decoration: none; color: inherit; }
+.ta-line__frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--ta-hairline);
+  background: var(--ta-faceplate);
+  margin-bottom: .7rem;
+}
+.ta-line__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.2,.6,.2,1), filter .3s ease;
+}
+.ta-line__hit:hover .ta-line__img,
+.ta-line__hit:focus-visible .ta-line__img {
+  transform: scale(1.035);
+  filter: saturate(1.06);
+}
+.ta-line__hit:hover .ta-line__frame,
+.ta-line__hit:focus-visible .ta-line__frame { border-color: var(--ta-brass); }
+.ta-line__title {
+  display: block;
+  font-family: var(--ta-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ta-line__hit:hover .ta-line__title { text-decoration: underline; text-underline-offset: 3px; }
+.ta-line__blurb {
+  margin: .4rem 0 .3rem;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: var(--ta-graphite);
+  max-width: 34ch;
+}
+.ta-line__n {
+  margin: 0;
+  font-family: var(--ta-mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  color: var(--ta-brass-ink);
+}
+@media (max-width: 640px) {
+  .ta-lines { padding: 2rem 1.15rem 0; }
+  .ta-lines__grid { gap: 1.5rem 1rem; }
+}
+
+/* The frame owns the aspect ratio, not the <img>. WordPress emits width/height
+   attributes and something in the cascade resolves the image height from them,
+   which defeated aspect-ratio on the image itself and left the three cards
+   misaligned. An absolutely positioned image inside a ratio box cannot lose. */
+.ta-line__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.ta-line__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* --- model index (Vlastná výroba) ---------------------------------------- */
+/* Each cabinet carries a type plate on the back; the designations are rendered
+   as those markings rather than as headings. */
+.ta-models {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2rem 1.5rem;
+  max-width: none;
+}
+.ta-model { margin: 0; }
+.ta-model__hit {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+.ta-model__frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--ta-hairline);
+  background: var(--ta-faceplate);
+  margin-bottom: .7rem;
+}
+.ta-model__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.2,.6,.2,1);
+}
+.ta-model__hit:hover .ta-model__img,
+.ta-model__hit:focus-visible .ta-model__img { transform: scale(1.04); }
+.ta-model__hit:hover .ta-model__frame,
+.ta-model__hit:focus-visible .ta-model__frame { border-color: var(--ta-brass); }
+
+.ta-model__id {
+  display: block;
+  font-family: var(--ta-mono);
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--ta-hairline);
+  margin-bottom: .5rem;
+}
+.ta-model__id b { color: var(--ta-ink); font-weight: 600; letter-spacing: .06em; }
+.ta-model__note {
+  display: inline-block;
+  font-family: var(--ta-mono);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ta-panel);
+  background: var(--ta-brass);
+  padding: .12rem .42rem;
+  margin-bottom: .45rem;
+}
+.ta-model__desc {
+  display: block;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--ta-ink);
+  margin-bottom: .55rem;
+}
+.ta-model__more {
+  display: block;
+  margin-top: auto;
+  font-family: var(--ta-mono);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  color: var(--ta-brass-ink);
+}
+.ta-model__hit:hover .ta-model__more { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the maker's plate, shown once as evidence of who builds these */
+.ta-plate-photo { margin: 2rem 0 0; }
+.ta-plate-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--ta-hairline); }
+.ta-plate-photo figcaption {
+  font-family: var(--ta-mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: var(--ta-graphite);
+  margin-top: .5rem;
+}
+@media (max-width: 640px) {
+  .ta-models { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem 1rem; }
+  .ta-model__desc { font-size: .86rem; }
+}
+
+/* --- Vlastná výroba: intro beside the maker's plate ---------------------- */
+/* The plate is the evidence for what the intro claims, so the two sit together
+   at the top. Capped narrower than the model grid: the text column must stay a
+   comfortable measure even though the row is wider than the default one. */
+.ta-article__body .wp-block-post-content > .ta-vv-top { max-width: 62rem; }
+.ta-vv-top { gap: 2.5rem; margin-bottom: 0; }
+.ta-vv-top .ta-plate-photo { margin: 0; }
+.ta-vv-top .ta-plate-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ta-hairline);
+}
+.ta-vv-top .ta-plate-photo figcaption {
+  font-family: var(--ta-mono);
+  font-size: .66rem;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  color: var(--ta-graphite);
+  margin-top: .5rem;
+  text-align: left;
+}
+
+/* "Modely" needs room above and below: it separates the prose from the grid. */
+.ta-models-head {
+  margin-top: 3.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-models-head + .ta-models,
+.ta-models { margin-top: 0; }
+
+@media (max-width: 781px) {
+  /* core columns stack here; keep the plate from filling the screen */
+  .ta-vv-top { gap: 1.75rem; }
+  .ta-vv-top .ta-plate-photo { max-width: 26rem; }
+  .ta-models-head { margin-top: 2.5rem; margin-bottom: 1.25rem; }
+}
+
+/* --- article rail -------------------------------------------------------- */
+/* The article row is 78rem but prose must stay near 44rem to read well, which
+   left two fifths of every article empty. The rail occupies that column with
+   what a reader of a parts-shop article wants: when, what it is filed under, how
+   many photographs, and where to go and buy the thing.
+   Floated rather than gridded so the gallery can clear it and run full width. */
+.ta-rail {
+  float: right;
+  width: 17.5rem;
+  margin: .35rem 0 2rem 3rem;
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  line-height: 1.6;
+  letter-spacing: .03em;
+}
+.ta-rail__list { margin: 0; }
+.ta-rail__row {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: .5rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-rail__row dt {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .64rem;
+  color: var(--ta-graphite);
+  padding-top: .1rem;
+}
+.ta-rail__row dd { margin: 0; color: var(--ta-ink); }
+.ta-rail__row dd a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--ta-hairline); }
+.ta-rail__row dd a:hover { color: var(--ta-brass-ink); border-bottom-color: currentColor; }
+
+/* the shop plate: the same enamel card used elsewhere, so the page speaks one
+   language. On a product article this is the useful call to action. */
+.ta-rail__shop {
+  box-sizing: border-box;
+  margin-top: 1.5rem;
+  padding: .95rem 1rem 1.1rem;
+  background: var(--ta-panel);
+  color: color-mix(in srgb, var(--ta-paper) 86%, transparent);
+}
+.ta-rail__shoplabel {
+  margin: 0 0 .5rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ta-paper) 22%, transparent);
+  font-size: .62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ta-brass-lit);
+}
+.ta-rail__shopline { margin: 0; font-size: .7rem; line-height: 1.7; }
+.ta-rail__shopline a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ta-paper) 30%, transparent); }
+.ta-rail__shopline a:hover { color: var(--ta-brass-lit); }
+.ta-rail__link {
+  display: inline-block;
+  margin-top: .8rem;
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ta-brass-lit);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* --- gallery announcement ------------------------------------------------ */
+/* The prose used to stop and photographs simply began, 16px later. */
+.ta-galhead {
+  clear: both;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: none !important;
+  margin: 2.75rem 0 .9rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--ta-hairline);
+  font-family: var(--ta-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ta-graphite);
+}
+.ta-galhead span:last-child { color: var(--ta-brass-ink); letter-spacing: .06em; }
+
+/* galleries clear the rail so they use the full row */
+.ta-article__body .wp-block-post-content > .wp-block-gallery { clear: both; }
+
+/* an entry point: the opening paragraph is set a little larger */
+.ta-article__body .wp-block-post-content > p:first-of-type {
+  font-size: var(--wp--preset--font-size--lead);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  /* the rail stops floating and becomes a band above the prose, which is where
+     metadata belongs when it cannot sit beside the text */
+  .ta-rail { float: none; width: auto; margin: 0 0 2rem; }
+  .ta-rail__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 2rem; }
+  .ta-rail__shop { max-width: 24rem; }
+  .ta-article__body .wp-block-post-content > p:first-of-type { font-size: var(--wp--preset--font-size--base); }
+}
+
+/* WordPress gives .wp-block-post-content display:flow-root (is-layout-flow),
+   which makes it a block formatting context — and a BFC refuses to overlap a
+   float, so the whole content wrapper shrank away from the rail and the gallery
+   inherited that narrower width. Back to plain block: now the prose sits beside
+   the rail and the gallery clears it to use the full row. */
+.ta-article__body .wp-block-post-content {
+  display: block;
+}
+
+/* The meta line used to carry the rule under the title; it now lives in the
+   rail, so the head needs its own hairline or the title floats free. */
+.ta-article__head {
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--ta-hairline);
+}
+.ta-article__head .wp-block-post-title { max-width: 26ch; margin-bottom: 0; }
+.ta-article__body { padding-top: 2rem; }
+
+/* --- lightbox ------------------------------------------------------------ */
+/* Core's click-to-enlarge (enabled in theme.json for core/image, which covers
+   gallery images too). It loads the full-size original and offers prev/next
+   through the gallery, so no plugin and no JavaScript of ours is involved.
+   Core paints the backdrop with the site background colour via an INLINE style,
+   which puts a near-white scrim behind photographs — hence !important here:
+   there is no other hook, and a dark enamel backdrop is the point. */
+.wp-lightbox-overlay .scrim {
+  background-color: var(--ta-panel) !important;
+  opacity: 1 !important;   /* fully opaque: 3% leakage of a high-contrast page is
+                              still legible behind the photograph */
+}
+.wp-lightbox-overlay button {
+  color: var(--ta-paper);
+  transition: color .15s ease;
+}
+.wp-lightbox-overlay button:hover,
+.wp-lightbox-overlay button:focus-visible {
+  color: var(--ta-brass-lit);
+}
+.wp-lightbox-overlay figcaption {
+  font-family: var(--ta-mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: color-mix(in srgb, var(--ta-paper) 80%, transparent);
+  background: transparent;
+}
+/* the enlarged image sits on the enamel, so give it the same hairline the
+   gallery thumbnails have */
+.wp-lightbox-overlay .lightbox-image-container img {
+  border: 1px solid color-mix(in srgb, var(--ta-paper) 18%, transparent);
+}

@@ -1,0 +1,12 @@
+# Files that belong in the repository but not inside the shipped theme.
+# `git archive` (used by build.sh) omits anything marked export-ignore.
+/build.sh       export-ignore
+/README.md      export-ignore
+/.gitignore     export-ignore
+/.gitattributes export-ignore
+
+# Keep line endings sane across Windows and the Linux host.
+* text=auto eol=lf
+*.woff2 binary
+*.jpg   binary
+*.png   binary
