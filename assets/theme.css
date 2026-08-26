@@ -134,18 +134,35 @@
 }
 .ta-tilemeta__count { color: var(--ta-brass-ink); white-space: nowrap; }
 
-/* An article with no photographs is not a broken tile, it is a written one,
-   so it gets the enamel plate instead of a picture. */
-.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) {
-  background: var(--ta-panel);
-  padding: 1.1rem 1.15rem 1.35rem;
+/* An article with no photographs still needs a tile the same shape and weight as
+   the others. A dark plate made it read as a hole in the grid, so it now gets a
+   blank faceplate carrying a question mark — the same square, border and
+   background as a photograph, just with nothing developed on it.
+   The mark is decorative: the empty alt text in `content` keeps it out of the
+   accessibility tree, since the title beside it already names the article. */
+.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img))::before {
+  content: "?" / "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: .6rem;
+  background: var(--ta-faceplate);
+  border: 1px solid var(--ta-hairline);
+  font-family: var(--ta-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--ta-brass-ink) 45%, transparent);
+  transition: border-color .18s ease, color .18s ease;
 }
-.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) .wp-block-post-title a {
-  color: var(--ta-paper);
+/* browsers without the `content: value / alt` syntax still get the mark */
+@supports not (content: "?" / "") {
+  .ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img))::before { content: "?"; }
 }
-.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)) .ta-tilemeta {
-  color: color-mix(in srgb, var(--ta-paper) 55%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--ta-paper) 22%, transparent);
+.ta-sheet .wp-block-post:not(:has(.wp-block-post-featured-image img)):hover::before {
+  border-color: var(--ta-brass);
+  color: var(--ta-brass-ink);
 }
 
 /* --- article ------------------------------------------------------------- */
