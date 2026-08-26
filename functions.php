@@ -14,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // Self-hosted theme updates via the Update URI header (WordPress 6.1+).
 require_once __DIR__ . '/inc/updater.php';
 
+// Speaker-model fields, editable from the post sidebar.
+require_once __DIR__ . '/inc/model-meta.php';
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );

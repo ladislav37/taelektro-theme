@@ -1,3 +1,4 @@
+| `taelektro/models` | the speaker model index, driven by post meta |
 # TA Elektro — WordPress block theme
 
 The theme for [taelektro.sk](https://www.taelektro.sk/), an electronic parts shop
@@ -69,6 +70,18 @@ templates.
 
 Several read post meta so content drives them rather than markup:
 `_taelektro_shopfront`, `_taelektro_line`, `_taelektro_model*`.
+
+## Adding a speaker model
+
+Edit the article, open the **Reprosústava (vlastná výroba)** panel in the post
+sidebar and fill in the designation, order, one-line summary and optional badge.
+Setting a designation puts the article into the index on the Vlastná výroba page;
+clearing it takes the article out. There is no separate list to maintain.
+
+Those fields are protected post meta (`_taelektro_model*`), which WordPress hides
+from the Custom Fields panel — `inc/model-meta.php` registers them for REST and
+`assets/js/model-panel.js` draws the panel in plain JavaScript, so the theme
+still needs no build step.
 
 ## Releases
 
