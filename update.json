@@ -1,9 +1,9 @@
 {
   "name": "TA Elektro",
   "slug": "taelektro",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "url": "https://github.com/ladislav37/taelektro-theme/releases",
-  "package": "https://github.com/ladislav37/taelektro-theme/releases/download/v1.0.4/taelektro.zip",
+  "package": "https://github.com/ladislav37/taelektro-theme/releases/download/v1.0.5/taelektro.zip",
   "tested": "7.1",
   "requires_php": "8.0"
 }
