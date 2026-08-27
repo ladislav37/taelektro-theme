@@ -20,6 +20,9 @@ require_once __DIR__ . '/inc/model-meta.php';
 // Make the theme's dynamic blocks known to the editor, not just to PHP.
 require_once __DIR__ . '/inc/editor-blocks.php';
 
+// Stop publishing the login name, the WordPress version and the pingback offer.
+require_once __DIR__ . '/inc/hardening.php';
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
