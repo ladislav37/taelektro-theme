@@ -240,7 +240,10 @@
 .ta-footer__inner {
   max-width: 78rem;
   margin-inline: auto;
-  padding: 2.5rem 1.75rem 3rem;
+  /* Bottom padding clears the service screw's 44px target (see .ta-service):
+     without it the invisible target overlaps the Kontakt link and steals its
+     clicks — the mark looks clear while the tap area is not. */
+  padding: 2.5rem 1.75rem 4rem;
   display: flex;
   justify-content: space-between;
   gap: 2rem;
@@ -254,6 +257,58 @@
 .ta-footer a:hover { color: var(--ta-brass-lit); }
 .ta-footer__mark { width: 190px; color: var(--ta-brass); }
 .ta-footer__mark svg { display: block; width: 100%; height: auto; }
+
+/* --- service access ------------------------------------------------------
+   The way into the works, drawn as the screw on an instrument's back panel.
+   It sits in the footer's bottom padding band, so it is a corner fastener of
+   the plate rather than a fourth column competing with the address.
+   No animation: the theme already owns three moving devices.            */
+.ta-footer__inner { position: relative; }
+.ta-service {
+  position: absolute;
+  right: 1.75rem;
+  bottom: .9rem;
+  display: grid;
+  place-items: center;
+  /* A 44px target around a 13px mark: findable by touch, invisible by eye. */
+  width: 44px;
+  height: 44px;
+  margin: -15px;
+  border-radius: 50%;
+  color: inherit;
+}
+.ta-service__screw {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--ta-paper) 24%, transparent),
+    color-mix(in srgb, var(--ta-paper) 7%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ta-paper) 20%, transparent),
+    inset 0 -1px 0 rgb(0 0 0 / .55);
+}
+/* The slot. Off-axis, because a screw that has been turned never lands square
+   — the detail is what makes it read as hardware rather than as an icon. */
+.ta-service__screw::after {
+  content: "";
+  position: absolute;
+  inset: 50% 1.5px auto;
+  height: 1px;
+  transform: translateY(-50%) rotate(-24deg);
+  background: rgb(0 0 0 / .62);
+}
+.ta-service:hover .ta-service__screw::after,
+.ta-service:focus-visible .ta-service__screw::after { background: var(--ta-brass-lit); }
+.ta-service:hover .ta-service__screw,
+.ta-service:focus-visible .ta-service__screw {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ta-paper) 30%, transparent),
+    inset 0 -1px 0 rgb(0 0 0 / .55),
+    0 0 0 3px color-mix(in srgb, var(--ta-brass) 22%, transparent);
+}
+.ta-service:focus-visible { outline: 2px solid var(--ta-brass); outline-offset: 0; }
 
 /* --- pagination ---------------------------------------------------------- */
 .wp-block-query-pagination {
@@ -289,7 +344,8 @@
   .ta-sheet .wp-block-post-template { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 1.5rem 1rem; }
   .ta-article__head { padding: 2rem 1.15rem 0; }
   .ta-standfirst { padding-inline: 1.15rem; }
-  .ta-footer__inner { padding: 2rem 1.15rem 2.5rem; }
+  .ta-footer__inner { padding: 2rem 1.15rem 3.75rem; }
+  .ta-service { right: 1.15rem; bottom: .7rem; }
 }
 
 /* --- archive / search heading -------------------------------------------- */

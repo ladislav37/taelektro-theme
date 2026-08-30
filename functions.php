@@ -199,6 +199,44 @@ add_action( 'init', function () {
 		},
 	) );
 
+	/**
+	 * Service access — the way in for whoever maintains the site.
+	 *
+	 * Drawn as a slotted screw head in the footer corner, because that is what
+	 * this actually is: on the instruments this theme is modelled on, the way
+	 * into the works is a screw on the back panel. It is the same habit as
+	 * .ta-scale — a device drawn in CSS rather than an icon borrowed from
+	 * somewhere with no connection to the subject.
+	 *
+	 * Deliberately unanimated. The theme already has the wordmark draw-on, the
+	 * meter-scale pulse and the shopfront crossfade; a fourth moving thing in
+	 * the corner would be noise. It lights brass on hover and focus, nothing more.
+	 *
+	 * The link is public, which costs nothing: wp-login.php is reachable by
+	 * anyone regardless, and the login NAME — the part actually worth
+	 * protecting — is no longer published anywhere (see inc/hardening.php).
+	 */
+	register_block_type( 'taelektro/service', array(
+		'render_callback' => function () {
+			$logged_in = is_user_logged_in();
+
+			// Already signed in? Then the useful destination is the desk, not
+			// the door. One control, named for what it does at that moment.
+			$url   = $logged_in ? admin_url() : wp_login_url( admin_url() );
+			$label = $logged_in
+				? __( 'Nástenka', 'taelektro' )
+				: __( 'Prihlásenie', 'taelektro' );
+
+			return sprintf(
+				'<a class="ta-service" href="%s" title="%s" aria-label="%s">'
+				. '<span class="ta-service__screw" aria-hidden="true"></span></a>',
+				esc_url( $url ),
+				esc_attr( $label ),
+				esc_attr( $label )
+			);
+		},
+	) );
+
 	register_block_type( 'taelektro/nav', array(
 		'render_callback' => function () {
 			$menu = wp_nav_menu( array(

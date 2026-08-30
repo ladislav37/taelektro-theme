@@ -34,6 +34,7 @@
 		[ 'taelektro/shopfront', 'Predajňa (fotografie)',           'store',        'ssr' ],
 		[ 'taelektro/logo',      'Logo TA Elektro',                 'admin-appearance', 'ssr'   ],
 		[ 'taelektro/nav',       'Hlavné menu',                     'menu-alt',     'ssr'   ],
+		[ 'taelektro/service',   'Prístup k správe (skrutka)',      'admin-network', 'ssr'  ],
 		[ 'taelektro/rail',      'Bočný panel článku',              'index-card',   'label' ],
 		[ 'taelektro/tilemeta',  'Značky dlaždice',                 'tag',          'label' ],
 		[ 'taelektro/meta',      'Údaje článku',                    'info-outline', 'label' ]
