@@ -84,18 +84,42 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
 remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'rsd_link' );
 
-/** The same version travels in the query string of core's own CSS and JS. */
-add_filter( 'style_loader_src', 'taelektro_strip_core_version', 10, 2 );
-add_filter( 'script_loader_src', 'taelektro_strip_core_version', 10, 2 );
-function taelektro_strip_core_version( $src, $handle ) {
+/**
+ * The same version travels in the query string of core's own CSS and JS.
+ *
+ * It is replaced rather than removed. Removing it also removed the cache key:
+ * on wp-admin a third of core's assets ended up with no version at all, so
+ * their URLs were identical before and after a core upgrade and a browser or
+ * CDN could go on serving the old admin CSS and JS against the new markup.
+ *
+ * The replacement is a keyed hash of the version. It changes whenever core
+ * does, which is all a cache key has to do, and it cannot be turned back into
+ * the number without the site's own salt.
+ */
+add_filter( 'style_loader_src', 'taelektro_mask_core_version', 10, 2 );
+add_filter( 'script_loader_src', 'taelektro_mask_core_version', 10, 2 );
+function taelektro_mask_core_version( $src, $handle ) {
 	global $wp_version;
-	// Only core's version, and only when it is the version string itself. The
-	// theme's own assets are versioned with filemtime and MUST keep it — that is
-	// what busts a browser cache when a stylesheet changes.
-	if ( $src && str_contains( $src, 'ver=' . $wp_version ) ) {
-		$src = remove_query_arg( 'ver', $src );
+	if ( ! is_string( $src ) || '' === $src ) {
+		return $src;
 	}
-	return $src;
+	$query = wp_parse_url( $src, PHP_URL_QUERY );
+	if ( ! $query ) {
+		return $src;
+	}
+	wp_parse_str( $query, $args );
+	// Only core's version, and only when it is exactly the version string. The
+	// theme's own assets are versioned with filemtime and MUST keep it — that is
+	// what busts a browser cache when a stylesheet changes — and a plugin whose
+	// own version merely starts with the same digits is not core's to rewrite.
+	if ( ! isset( $args['ver'] ) || $args['ver'] !== $wp_version ) {
+		return $src;
+	}
+	static $token = null;
+	if ( null === $token ) {
+		$token = substr( wp_hash( 'taelektro-core-' . $wp_version ), 0, 10 );
+	}
+	return add_query_arg( 'ver', $token, $src );
 }
 
 /**
